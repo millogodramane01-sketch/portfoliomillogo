@@ -1,0 +1,72 @@
+/* --- GLOBAL STYLES & VARIABLES (Respect des couleurs CdC) --- */
+
+:root {
+    --color-primary: #007bff;     /* Bleu (Couleur principale) */
+    --color-text: #333333;        /* Noir pour les textes */
+    --color-background: #ffffff;  /* Blanc (Mode clair) */
+    --color-secondary-bg: #f8f9fa; /* Gris très clair */
+    --color-dark-contrast: #1d1d1d; 
+
+    --font-main: 'Arial', sans-serif;
+    --transition-duration: 0.3s;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    line-height: 1.6;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { color: var(--color-dark-contrast); margin-bottom: 1.5rem; line-height: 1.2; }
+h2 { border-bottom: 3px solid var(--color-primary); padding-bottom: 0.5rem; }
+
+/* Liens et Boutons (Animations modérées) */
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-duration);
+}
+a:hover { color: var(--color-dark-contrast); }
+
+.button-primary {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    border: 2px solid var(--color-primary);
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color var(--transition-duration), color var(--transition-duration);
+}
+.button-primary:hover {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+}
+
+/* Navigation et Footer */
+header {
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-secondary-bg);
+    padding: 20px 0;
+    position: sticky; top: 0; z-index: 1000;
+}
+.nav-content { display: flex; justify-content: space-between; align-items: center; }
+.logo a { font-size: 1.8rem; font-weight: 800; color: var(--color-dark-contrast); }
+nav ul { list-style: none; display: flex; }
+nav ul li a { padding: 0 15px; font-weight: 600; }
+footer {
+    background-color: var(--color-dark-contrast);
+    color: var(--color-secondary-bg);
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 50px;
+}

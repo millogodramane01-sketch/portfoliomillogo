@@ -1,0 +1,32 @@
+# --- Configuration Netlify CMS (point 6.2 du CdC) ---
+backend:
+  name: github
+  # ATTENTION : REMPLACER VOTRE_UTILISATEUR_GITHUB par votre nom d'utilisateur réel.
+  repo: VOTRE_UTILISATEUR_GITHUB/portfoliomillogo
+  branch: main
+  base_url: https://api.netlify.com
+  auth_scope: repo
+  auth_type: implicit
+
+publish_mode: editorial_workflow
+media_folder: "assets/images/uploads"
+public_folder: "/assets/images/uploads"
+
+# Définition de la collection 'Actualités' (point 4 du CdC)
+collections:
+  - name: "actualites"
+    label: "Actualités du Portfolio"
+    folder: "_actualites"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+
+    fields: # Champs de l'article (point 4.3 du CdC)
+      - {label: "Auteur", name: "author", widget: "hidden", default: "MILLOGO Dramane"}
+      - {label: "Date de Publication", name: "date", widget: "datetime", format: "YYYY-MM-DD", timeFormat: false}
+      - {label: "Titre de l'Actualité", name: "title", widget: "string", required: true}
+      - {label: "Image de Couverture", name: "image", widget: "image", required: false}
+      - {label: "Catégorie", name: "category", widget: "select", default: "Projets",
+        options: ["Projets", "Communiqués", "Innovations", "Stages / Certifications"]}
+      - {label: "Contenu de l'Article", name: "body", widget: "markdown"}
